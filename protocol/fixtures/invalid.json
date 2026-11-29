@@ -1,0 +1,20 @@
+[
+  { "name": "not json", "raw": "hello" },
+  { "name": "empty", "raw": "" },
+  { "name": "array", "raw": "[1,2]" },
+  { "name": "missing type", "raw": "{\"dx\":1,\"dy\":1}" },
+  { "name": "unknown type", "raw": "{\"t\":\"exec\",\"cmd\":\"calc\"}" },
+  { "name": "unknown type no fields", "raw": "{\"t\":\"shutdown\"}" },
+  { "name": "type not string", "raw": "{\"t\":1}" },
+  { "name": "move missing dy", "raw": "{\"t\":\"m\",\"dx\":1}" },
+  { "name": "move string delta", "raw": "{\"t\":\"m\",\"dx\":\"1\",\"dy\":1}" },
+  { "name": "move too large", "raw": "{\"t\":\"m\",\"dx\":10001,\"dy\":0}" },
+  { "name": "move extra field", "raw": "{\"t\":\"m\",\"dx\":1,\"dy\":1,\"b\":\"l\"}" },
+  { "name": "unknown field", "raw": "{\"t\":\"m\",\"dx\":1,\"dy\":1,\"evil\":true}" },
+  { "name": "click missing button", "raw": "{\"t\":\"c\"}" },
+  { "name": "click bad button", "raw": "{\"t\":\"c\",\"b\":\"x\"}" },
+  { "name": "button missing down", "raw": "{\"t\":\"d\",\"b\":\"l\"}" },
+  { "name": "scroll too large", "raw": "{\"t\":\"s\",\"dx\":0,\"dy\":101}" },
+  { "name": "ping missing ts", "raw": "{\"t\":\"ping\"}" },
+  { "name": "trailing data", "raw": "{\"t\":\"c\",\"b\":\"l\"}{\"t\":\"c\",\"b\":\"l\"}" }
+]

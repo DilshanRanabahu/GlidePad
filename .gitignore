@@ -1,0 +1,14 @@
+# Build output
+*.exe
+server/winres/*.syso
+
+# Dependencies (app/.gitignore has the Expo-specific rules)
+node_modules/
+
+# Logs and local tooling
+*.log
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db

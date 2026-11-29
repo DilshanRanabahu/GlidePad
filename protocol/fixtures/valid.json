@@ -1,0 +1,14 @@
+[
+  { "name": "move", "raw": "{\"t\":\"m\",\"dx\":3.25,\"dy\":-1.5}" },
+  { "name": "move zero", "raw": "{\"t\":\"m\",\"dx\":0,\"dy\":0}" },
+  { "name": "move max", "raw": "{\"t\":\"m\",\"dx\":10000,\"dy\":-10000}" },
+  { "name": "click left", "raw": "{\"t\":\"c\",\"b\":\"l\"}" },
+  { "name": "click right", "raw": "{\"t\":\"c\",\"b\":\"r\"}" },
+  { "name": "click middle", "raw": "{\"t\":\"c\",\"b\":\"m\"}" },
+  { "name": "double click", "raw": "{\"t\":\"dc\",\"b\":\"l\"}" },
+  { "name": "button down", "raw": "{\"t\":\"d\",\"b\":\"l\",\"down\":true}" },
+  { "name": "button up", "raw": "{\"t\":\"d\",\"b\":\"l\",\"down\":false}" },
+  { "name": "scroll", "raw": "{\"t\":\"s\",\"dx\":0,\"dy\":-0.4}" },
+  { "name": "scroll horizontal", "raw": "{\"t\":\"s\",\"dx\":1.5,\"dy\":0}" },
+  { "name": "ping", "raw": "{\"t\":\"ping\",\"ts\":1764400000000}" }
+]
