@@ -1,61 +1,56 @@
 # GlidePad
 
-Use your Android phone as a laptop-style touchpad for your Windows PC, over WiFi.
+**Turn your Android phone into a laptop-style touchpad for your Windows PC, over WiFi.**
 
-- **Touchpad gestures:** move with acceleration tuned like a Windows Precision Touchpad, tap to click, two-finger tap for right click, three-finger tap for middle click, two-finger scroll, tap-and-drag
-- **Portrait or landscape** (landscape gives a wide, laptop-like pad)
-- **Encrypted and paired:** one-time QR pairing, approval on the PC, X25519 + XSalsa20-Poly1305 end-to-end encryption, no reusable secret on the network
-- **Small standalone PC app:** a single ~7 MB Go `.exe`, nothing to install
+<p align="center">
+  <img src="docs/images/touchpad.png" width="220" alt="Touchpad screen" />
+  &nbsp;
+  <img src="docs/images/pairing.png" width="220" alt="Pairing: approve on your PC" />
+  &nbsp;
+  <img src="docs/images/settings.png" width="220" alt="Settings" />
+</p>
+<p align="center">
+  <img src="docs/images/landscape.png" width="680" alt="Landscape mode: a wide, laptop-like pad" />
+</p>
 
-> Status: early development (v0.2). Phase 1 (touchpad) works; keyboard and media controls are next. See [features.md](features.md).
+## Features
 
-## How it works
+- 🖱️ **Feels like a real touchpad**: smooth acceleration, tap to click, tap-and-drag
+- ✌️ **Gestures**: two-finger scroll, two-finger tap = right click, three-finger tap = middle click
+- 🔄 **Portrait or landscape**: landscape gives a wide pad, like a laptop
+- 🔒 **Secure**: one-time QR pairing, approval on the PC, end-to-end encryption
+- ⚡ **Tiny PC app**: a single ~7 MB `.exe`, nothing to install
 
-```
-[Phone: Expo app] ──encrypted WebSocket (WiFi)──► [PC: GlidePad.exe] ──SendInput──► Windows mouse
-```
+## Quick start
 
-1. Run `GlidePad.exe` on the PC. The first time, it shows a pairing QR code.
-2. Scan it with the GlidePad app on your phone and check the **PC key** matches.
-3. Type `y` in the PC window to allow the phone. From then on the phone reconnects by itself.
-
-## Run it (development)
-
-**PC app** (Windows, [Go](https://go.dev/dl/) 1.27+):
+**1. PC** (Windows, [Go](https://go.dev/dl/) 1.27+)
 
 ```powershell
 cd server
 go build -ldflags "-s -w" -o GlidePad.exe .
-.\GlidePad.exe            # type p + Enter to pair another phone
+.\GlidePad.exe
 ```
 
-Allow it on **Private networks** when Windows Firewall asks, and make sure your home network is set to *Private*.
+Allow it on **Private networks** when Windows Firewall asks.
 
-**Phone app** ([Node.js](https://nodejs.org) + [Expo Go](https://expo.dev/go) on the phone, same WiFi):
+**2. Phone** ([Node.js](https://nodejs.org) on the PC, [Expo Go](https://expo.dev/go) on the phone, same WiFi)
 
 ```powershell
 cd app
 npm install
-npx expo start             # scan the Expo QR with Expo Go
+npx expo start
 ```
 
-**Tests:**
+Open the Expo link in Expo Go.
 
-```powershell
-cd server; go test ./...
-cd app;    npm run typecheck; npm test
-```
+**3. Pair:** tap **Scan QR code**, scan the QR in the PC window, check the PC key matches, then type `y` on the PC. Next time it reconnects with one tap.
 
-## Documentation
+## More
 
-| Doc | What's in it |
-|---|---|
-| [features.md](features.md) | Features and phase checklist |
-| [design.md](design.md) | UX, gestures, acceleration curve, protocol |
-| [pc-app.md](pc-app.md) | The Windows app: architecture, Win32 input, build |
-| [security-audit.md](security-audit.md) | Threat model, findings and fixes |
-| [AGENTS.md](AGENTS.md) | Rules and tips for AI coding agents working on this repo |
+- [features.md](features.md): features and roadmap
+- [design.md](design.md): how it works
+- [security-audit.md](security-audit.md): security details
 
-## Security
+## License
 
-The phone and PC authenticate each other with keys from a one-time pairing, and every message is encrypted and replay-protected. Details and remaining items are in [security-audit.md](security-audit.md). Please report security issues privately rather than in a public issue.
+[MIT](LICENSE)
