@@ -1,7 +1,7 @@
 // Connect screen (design.md §3.1): reconnect to the last PC or scan a QR.
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, Card } from '../components/ui';
 import { b64decode, fingerprint } from '../lib/crypto';
@@ -45,7 +45,7 @@ export default function ConnectScreen() {
       {/* Scrolls so everything stays reachable in landscape. */}
       <ScrollView contentContainerStyle={styles.scroll}>
       <View style={styles.header}>
-        <Text style={styles.logo}>📱 → 🖥️</Text>
+        <Image source={LOGO} style={styles.logoImage} accessibilityLabel="GlidePad logo" />
         <Text style={styles.title}>GlidePad</Text>
         <Text style={styles.subtitle}>Use your phone as a touchpad for your PC.</Text>
       </View>
@@ -96,6 +96,9 @@ export default function ConnectScreen() {
     </SafeAreaView>
   );
 }
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const LOGO = require('../assets/logo.png');
 
 function pcFingerprint(pcKey: string): string {
   try {
@@ -176,6 +179,7 @@ const styles = StyleSheet.create({
   center: { justifyContent: 'center' },
   header: { alignItems: 'center', marginTop: space.xl, marginBottom: space.xl },
   logo: { fontSize: 40, marginBottom: space.md },
+  logoImage: { width: 112, height: 112, borderRadius: radius * 1.5, marginBottom: space.md },
   title: { color: colors.text, fontSize: font.xl, fontWeight: '700', textAlign: 'center' },
   subtitle: { color: colors.muted, fontSize: font.sm, textAlign: 'center', marginTop: space.sm },
   body: { gap: space.md },

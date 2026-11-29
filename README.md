@@ -1,13 +1,15 @@
-# GlidePad
+<p align="center">
+  <img src="docs/images/logo.png" width="128" alt="GlidePad logo" />
+</p>
 
-**Turn your Android phone into a laptop-style touchpad for your Windows PC, over WiFi.**
+<h1 align="center">GlidePad</h1>
+
+<p align="center"><b>Turn your Android phone into a laptop-style touchpad for your Windows PC, over WiFi.</b></p>
 
 <p align="center">
   <img src="docs/images/touchpad.png" width="220" alt="Touchpad screen" />
   &nbsp;
   <img src="docs/images/pairing.png" width="220" alt="Pairing: approve on your PC" />
-  &nbsp;
-  <img src="docs/images/settings.png" width="220" alt="Settings" />
 </p>
 <p align="center">
   <img src="docs/images/landscape.png" width="680" alt="Landscape mode: a wide, laptop-like pad" />
